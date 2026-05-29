@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Hub — Customer Service Training</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+  :root {
+    --bg:#0f1117;--surface:#181b26;--surface2:#1e2235;--surface3:#252840;
+    --accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--amber:#ffd166;
+    --text:#f0f2ff;--muted:#8b90b8;--border:rgba(108,99,255,0.18);--radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  h1,h2,h3{font-family:'Syne',sans-serif;}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:58px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+  .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.5px;}
+  .nav-logo span{color:var(--accent);}
+  .nav-tabs{display:flex;gap:4px;flex-wrap:wrap;}
+  .nav-tab{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:500;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+  .nav-tab.active,.nav-tab:hover{background:var(--surface3);color:var(--text);}
+  .nav-tab.active{color:var(--accent);}
+  .view{display:none;padding:28px 24px;max-width:900px;margin:0 auto;}
+  .view.active{display:block;}
+  .section-header{margin-bottom:24px;}
+  .section-header h2{font-size:22px;font-weight:700;}
+  .section-header p{color:var(--muted);font-size:14px;margin-top:4px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:12px;}
+  .card-header{display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer;user-select:none;}
+  .card-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;}
+  .card-tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;background:rgba(108,99,255,0.15);color:var(--accent);}
+  .card-body{margin-top:14px;font-size:14px;line-height:1.8;color:#c8ccee;display:none;}
+  .card-body.open{display:block;}
+  .card-chevron{color:var(--muted);transition:transform 0.2s;font-size:18px;}
+  .card-chevron.open{transform:rotate(180deg);}
+  .key-points{margin-top:12px;}
+  .key-points li{padding:5px 0;padding-left:16px;position:relative;font-size:13px;}
+  .key-points li::before{content:'▸';position:absolute;left:0;color:var(--accent2);}
+  .btn{padding:9px 20px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all 0.15s;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:#7d75ff;}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-amber{background:rgba(255,209,102,0.15);border:1px solid rgba(255,209,102,0.3);color:var(--amber);}
+  .btn-amber:hover{background:rgba(255,209,102,0.25);}
+  .q-opt{padding:8px 12px;border-radius:8px;font-size:13px;background:var(--surface3);border:1px solid var(--border);cursor:pointer;transition:all 0.15s;color:var(--text);width:100%;text-align:left;}
+  .q-opt:hover{border-color:var(--accent);}
+  .q-opt.correct{background:rgba(0,212,170,0.1);border-color:var(--accent2);color:var(--accent2);}
+  .q-opt.wrong{background:rgba(255,107,107,0.1);border-color:var(--accent3);color:var(--accent3);}
+  .q-options{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  input[type="text"],input[type="password"],textarea,select{width:100%;padding:10px 14px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border 0.15s;}
+  input[type="text"]:focus,input[type="password"]:focus,textarea:focus,select:focus{border-color:var(--accent);}
+  textarea{resize:vertical;min-height:70px;}
+  select option{background:var(--surface2);}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px;}
+  .form-row{margin-bottom:14px;}
+  .opt-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .opt-row{display:flex;align-items:center;gap:8px;}
+  .opt-letter{font-size:11px;font-weight:700;color:var(--muted);min-width:16px;text-align:center;}
+  .leaderboard-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:8px;}
+  .lb-rank{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;min-width:32px;text-align:center;}
+  .lb-rank.gold{color:var(--amber);}
+  .lb-rank.silver{color:#b0b8d4;}
+  .lb-rank.bronze{color:#cd9b6e;}
+  .lb-name{flex:1;font-weight:500;}
+  .lb-week{font-size:12px;color:var(--muted);}
+  .lb-score{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--accent2);}
+  .lb-pct{font-size:12px;color:var(--muted);}
+  .lb-bar{height:4px;border-radius:2px;background:var(--surface3);margin-top:6px;}
+  .lb-bar-fill{height:100%;border-radius:2px;background:var(--accent2);transition:width 0.6s;}
+  .agent-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:8px;}
+  .agent-avatar{width:36px;height:36px;border-radius:50%;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--accent);}
+  .attempt-row{font-size:12px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--border);display:flex;justify-content:space-between;}
+  .quiz-start{text-align:center;padding:48px 24px;}
+  .quiz-start h2{font-size:28px;margin-bottom:10px;}
+  .name-input-wrap{max-width:320px;margin:0 auto 20px;}
+  .progress-bar{height:4px;background:var(--surface3);border-radius:2px;margin-bottom:24px;}
+  .progress-fill{height:100%;border-radius:2px;background:var(--accent);transition:width 0.3s;}
+  .q-counter{font-size:12px;color:var(--muted);margin-bottom:8px;}
+  .result-screen{text-align:center;padding:32px 0;}
+  .result-score{font-family:'Syne',sans-serif;font-size:56px;font-weight:800;}
+  .rb-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;}
+  .tab-pills{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .pill{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);color:var(--muted);background:transparent;transition:all 0.15s;}
+  .pill.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+  .stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+  .stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+  .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+  .no-quiz{text-align:center;padding:48px;color:var(--muted);}
+  .no-quiz i{font-size:40px;display:block;margin-bottom:12px;}
+  .tag-opt{padding:4px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);color:var(--muted);transition:all 0.15s;display:inline-block;}
+  .tag-opt.selected{background:rgba(108,99,255,0.15);border-color:var(--accent);color:var(--accent);}
+  .tag-select{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+  .notice{padding:12px 16px;border-radius:9px;font-size:13px;margin-bottom:14px;background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);color:var(--muted);}
+  .notice.success{background:rgba(0,212,170,0.08);border-color:rgba(0,212,170,0.2);color:var(--accent2);}
+  .empty-state{text-align:center;padding:32px;color:var(--muted);font-size:14px;}
+  .divider{height:1px;background:var(--border);margin:16px 0;}
+  .filter-bar{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+  .filter-bar select{width:auto;min-width:160px;}
+  .q-item{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;}
+  .q-item-header{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .q-num{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;display:flex;align-items:center;justify-content:center;}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;width:560px;max-width:calc(100vw - 32px);max-height:88vh;overflow-y:auto;}
+  .modal h3{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:16px;}
+  .modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;}
+  .pin-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:20px;}
+  .pin-screen h2{font-size:24px;}
+  .pin-dots{display:flex;gap:12px;margin:8px 0;}
+  .pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);transition:all 0.15s;}
+  .pin-dot.filled{background:var(--accent);border-color:var(--accent);}
+  .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:220px;}
+  .pin-btn{height:56px;border-radius:12px;font-family:'Syne',sans-serif;font-size:20px;font-weight:700;background:var(--surface2);border:1px solid var(--border);color:var(--text);cursor:pointer;transition:all 0.15s;}
+  .pin-btn:hover{background:var(--surface3);border-color:var(--accent);}
+  .pin-btn:active{transform:scale(0.95);}
+  .pin-error{color:var(--accent3);font-size:13px;min-height:20px;}
+  .pin-settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);}
+  .toggle{width:44px;height:24px;border-radius:12px;background:var(--surface3);border:none;cursor:pointer;position:relative;transition:background 0.2s;}
+  .toggle.on{background:var(--accent);}
+  .toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left 0.2s;}
+  .toggle.on::after{left:23px;}
+  @media(max-width:600px){
+    .nav{padding:0 12px;height:auto;flex-wrap:wrap;gap:6px;padding:10px 12px;}
+    .q-options{grid-template-columns:1fr;}
+    .opt-inputs{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .view{padding:16px 12px;}
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">CS <span>Hub</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showView('study',event)"><i class="ti ti-book-2"></i> Study Guide</button>
+    <button class="nav-tab" onclick="showView('quiz',event)"><i class="ti ti-checklist"></i> Take Quiz</button>
+    <button class="nav-tab" onclick="showView('leaderboard',event)"><i class="ti ti-trophy"></i> Leaderboard</button>
+    <button class="nav-tab" onclick="showView('admin',event)"><i class="ti ti-settings"></i> Admin</button>
+  </div>
+</nav>
+
+<!-- STUDY -->
+<div id="view-study" class="view active">
+  <div class="section-header"><h2>Study Guide</h2><p>Review all training materials before your weekly quiz</p></div>
+  <div class="filter-bar">
+    <select id="topic-filter" onchange="renderStudyCards()"><option value="all">All topics</option></select>
+  </div>
+  <div id="study-cards"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="view-quiz" class="view"><div id="quiz-area"></div></div>
+
+<!-- LEADERBOARD -->
+<div id="view-leaderboard" class="view">
+  <div class="section-header"><h2>Leaderboard</h2><p>Agent performance tracker</p></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+    <div class="filter-bar" style="margin:0;">
+      <select id="lb-filter" onchange="renderLeaderboard()"><option value="all">All weeks</option></select>
+      <select id="lb-sort" onchange="renderLeaderboard()">
+        <option value="pct">Sort by %</option>
+        <option value="score">Sort by score</option>
+        <option value="name">Sort by name</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" onclick="exportCSV()" style="font-size:13px;padding:7px 16px;">
+      <i class="ti ti-download"></i> Export CSV
+    </button>
+  </div>
+  <div class="stats-grid" id="lb-stats"></div>
+  <div id="leaderboard-list"></div>
+  <div class="divider"></div>
+  <h3 style="font-size:15px;margin-bottom:12px;">All agent history</h3>
+  <div id="agent-history"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="view-admin" class="view">
+  <div id="admin-pin-screen"></div>
+  <div id="admin-main" style="display:none;">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div><h2>Admin panel</h2><p>Manage study content and create weekly quizzes</p></div>
+      <button class="btn btn-ghost" onclick="lockAdmin()" style="font-size:12px;padding:6px 14px;">
+        <i class="ti ti-lock"></i> Lock
+      </button>
+    </div>
+    <div class="tab-pills">
+      <button class="pill active" id="pill-content" onclick="adminTab('content')">Study content</button>
+      <button class="pill" id="pill-quizzes" onclick="adminTab('quizzes')">Quizzes</button>
+      <button class="pill" id="pill-settings" onclick="adminTab('settings')">Settings</button>
+    </div>
+    <div id="admin-content">
+      <div class="notice">Add topics and cards that agents will study. These power the AI quiz generator too.</div>
+      <button class="btn btn-primary" onclick="openAddCard()" style="margin-bottom:16px;"><i class="ti ti-plus"></i> Add study card</button>
+      <div id="admin-cards-list"></div>
+    </div>
+    <div id="admin-quizzes" style="display:none;">
+      <div class="notice">Create weekly quizzes. Only active quizzes are visible to agents.</div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openCreateQuiz(null)"><i class="ti ti-plus"></i> New quiz</button>
+        <button class="btn btn-ghost" onclick="openAIGen()"><i class="ti ti-sparkles"></i> AI generator</button>
+      </div>
+      <div id="quiz-list"></div>
+    </div>
+    <div id="admin-settings" style="display:none;">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px;">Admin PIN settings</div>
+        <div class="pin-settings-row">
+          <div>
+            <div style="font-size:14px;font-weight:500;">Require PIN to access Admin</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Agents won't be able to access admin controls</div>
+          </div>
+          <button class="toggle" id="pin-toggle" onclick="togglePinEnabled()"></button>
+        </div>
+        <div id="pin-change-section" style="margin-top:16px;">
+          <label>Set new PIN (4 digits)</label>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap;">
+            <input type="password" id="new-pin-in" maxlength="4" placeholder="••••" style="max-width:120px;">
+            <input type="password" id="new-pin-confirm" maxlength="4" placeholder="Confirm" style="max-width:120px;">
+            <button class="btn btn-primary" onclick="saveNewPin()" style="padding:9px 16px;">Save PIN</button>
+          </div>
+          <div id="pin-save-msg" style="font-size:12px;margin-top:6px;min-height:18px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="modal-add-card" style="display:none;" class="modal-overlay">
+  <div class="modal">
+    <h3 id="modal-card-title">Add study card</h3>
+    <div class="form-row"><label>Topic / category</label><input type="text" id="card-topic" placeholder="e.g. Refund Policy"></div>
+    <div class="form-row"><label>Title</label><input type="text" id="card-title-in" placeholder="Card heading"></div>
+    <div class="form-row"><label>Content</label><textarea id="card-content" placeholder="Detailed explanation..."></textarea></div>
+    <div class="form-row"><label>Key points (one per line)</label><textarea id="card-points" placeholder="Point 1&#10;Point 2&#10;Point 3"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-card')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCard()">Save card</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-create-quiz" style="display:none;" class="modal-overlay">
+  <div class="modal">
+    <h3 id="quiz-modal-title">Create quiz</h3>
+    <div class="form-row"><label>Quiz name / week</label><input type="text" id="quiz-name-in" placeholder="e.g. Week 1 — Onboarding"></div>
+    <div class="form-row"><label>Description (optional)</label><input type="text" id="quiz-desc-in" placeholder="Brief description"></div>
+    <div class="divider"></div>
+    <div id="q-builder"></div>
+    <button class="btn btn-ghost" onclick="addQuestionToBuilder()" style="width:100%;margin-top:8px;"><i class="ti ti-plus"></i> Add question</button>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-create-quiz')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveQuiz()">Save quiz</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-ai-gen" style="display:none;" class="modal-overlay">
+  <div class="modal">
+    <h3><i class="ti ti-sparkles" style="color:var(--accent)"></i> AI quiz generator</h3>
+    <div class="notice">Generates questions automatically from your study content using Claude AI.</div>
+    <div class="form-row"><label>Quiz name</label><input type="text" id="ai-quiz-name" placeholder="e.g. Week 3 — Advanced Topics"></div>
+    <div class="form-row">
+      <label>Number of questions</label>
+      <select id="ai-q-count"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option></select>
+    </div>
+    <div class="form-row"><label>Focus on topics (optional)</label><div class="tag-select" id="ai-topic-tags"></div></div>
+    <div id="ai-status" style="display:none;" class="notice"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-ai-gen')">Cancel</button>
+      <button class="btn btn-primary" id="ai-gen-btn" onclick="runAIGen()"><i class="ti ti-sparkles"></i> Generate</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const S={
+  get(k,d){try{return JSON.parse(localStorage.getItem('cshub_'+k))??d;}catch{return d;}},
+  set(k,v){localStorage.setItem('cshub_'+k,JSON.stringify(v));}
+};
+
+let state={
+  cards:S.get('cards',[
+    {id:1,topic:'Communication',title:'Active listening techniques',content:'Active listening is foundational to great customer service. It means fully concentrating on what the customer is saying rather than just passively hearing.',points:['Repeat key phrases back to confirm understanding','Avoid interrupting until the customer has finished','Use empathy phrases: "I understand how frustrating that must be"','Take notes on key details'],tags:['Communication']},
+    {id:2,topic:'Refund Policy',title:'Standard refund window',content:'Customers are eligible for a full refund within 30 days of purchase for most products. Digital goods have a 14-day window. Always verify the order date before processing.',points:['30 days for physical products','14 days for digital products','Manager approval needed over $200','Document all refund reasons in the CRM'],tags:['Policy']},
+    {id:3,topic:'Escalation',title:'When to escalate a ticket',content:'Knowing when to escalate is critical. Always try to resolve at Tier 1 first but escalate immediately when the customer asks, when a legal threat is made, or when the issue is beyond your authority.',points:['Escalate any legal/safety mention immediately','Always inform the customer before transferring','Document all steps taken before escalation','Set expectations on response time after escalation'],tags:['Process']},
+    {id:4,topic:'Tools',title:'Using the CRM system',content:'All customer interactions must be logged in the CRM within 15 minutes of the call ending. Use proper case categorization and priority tags so supervisors can monitor queue health.',points:['Log every interaction — calls, chats, emails','Use correct case type and priority level','Add internal notes for next agent context','Never leave a case Open without a next-action date'],tags:['Tools']},
+  ]),
+  quizzes:S.get('quizzes',[]),
+  results:S.get('results',[]),
+  pinEnabled:S.get('pinEnabled',false),
+  pin:S.get('pin','1234'),
+  adminUnlocked:false,
+  editingCardId:null,
+  editingQuizId:null,
+  currentQuiz:null,
+  currentQIdx:0,
+  currentAnswers:[],
+  agentName:'',
+  enteredPin:'',
+};
+
+let nextCardId=Math.max(0,...state.cards.map(c=>c.id||0))+1;
+let nextQuizId=Math.max(0,...state.quizzes.map(q=>q.id||0))+1;
+let builderQuestions=[];
+
+function save(){
+  S.set('cards',state.cards);S.set('quizzes',state.quizzes);
+  S.set('results',state.results);S.set('pinEnabled',state.pinEnabled);S.set('pin',state.pin);
+}
+
+function showView(v,e){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  if(e)e.currentTarget.classList.add('active');
+  if(v==='study')renderStudyCards();
+  if(v==='leaderboard')renderLeaderboard();
+  if(v==='quiz')renderQuizView();
+  if(v==='admin')initAdmin();
+}
+
+function initAdmin(){
+  if(!state.pinEnabled||state.adminUnlocked){
+    document.getElementById('admin-pin-screen').style.display='none';
+    document.getElementById('admin-main').style.display='block';
+    renderAdminCards();renderQuizList();renderPinSettings();
+  } else {
+    document.getElementById('admin-pin-screen').style.display='block';
+    document.getElementById('admin-main').style.display='none';
+    renderPinScreen();
+  }
+}
+
+function renderPinScreen(){
+  state.enteredPin='';
+  document.getElementById('admin-pin-screen').innerHTML=`
+    <div class="pin-screen">
+      <i class="ti ti-lock" style="font-size:36px;color:var(--accent)"></i>
+      <h2>Admin access</h2>
+      <p style="color:var(--muted);font-size:14px;">Enter your 4-digit PIN to continue</p>
+      <div class="pin-dots" id="pin-dots">
+        ${[0,1,2,3].map(i=>`<div class="pin-dot" id="pd-${i}"></div>`).join('')}
+      </div>
+      <div id="pin-error" class="pin-error"></div>
+      <div class="pin-pad">
+        ${[1,2,3,4,5,6,7,8,9,'','0','⌫'].map(n=>`
+          <button class="pin-btn" onclick="pinPress('${n}')" ${n===''?'style="visibility:hidden"':''}>${n}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function pinPress(n){
+  if(n==='⌫'){state.enteredPin=state.enteredPin.slice(0,-1);}
+  else if(state.enteredPin.length<4){state.enteredPin+=n;}
+  updatePinDots();
+  if(state.enteredPin.length===4){
+    if(state.enteredPin===state.pin){
+      state.adminUnlocked=true;initAdmin();
+    } else {
+      document.getElementById('pin-error').textContent='Incorrect PIN. Try again.';
+      setTimeout(()=>{state.enteredPin='';updatePinDots();document.getElementById('pin-error').textContent='';},800);
+    }
+  }
+}
+
+function updatePinDots(){
+  [0,1,2,3].forEach(i=>{
+    const d=document.getElementById('pd-'+i);
+    if(d)d.classList.toggle('filled',i<state.enteredPin.length);
+  });
+}
+
+function lockAdmin(){state.adminUnlocked=false;initAdmin();}
+
+function renderPinSettings(){
+  const tog=document.getElementById('pin-toggle');
+  if(tog)tog.classList.toggle('on',state.pinEnabled);
+}
+
+function togglePinEnabled(){state.pinEnabled=!state.pinEnabled;save();renderPinSettings();}
+
+function saveNewPin(){
+  const a=document.getElementById('new-pin-in').value.trim();
+  const b=document.getElementById('new-pin-confirm').value.trim();
+  const msg=document.getElementById('pin-save-msg');
+  if(!/^\d{4}$/.test(a)){msg.style.color='var(--accent3)';msg.textContent='PIN must be exactly 4 digits.';return;}
+  if(a!==b){msg.style.color='var(--accent3)';msg.textContent='PINs do not match.';return;}
+  state.pin=a;save();
+  msg.style.color='var(--accent2)';msg.textContent='PIN saved!';
+  document.getElementById('new-pin-in').value='';
+  document.getElementById('new-pin-confirm').value='';
+  setTimeout(()=>msg.textContent='',2500);
+}
+
+function renderStudyCards(){
+  const topics=[...new Set(state.cards.map(c=>c.topic))];
+  const sel=document.getElementById('topic-filter');
+  const cur=sel?sel.value:'all';
+  if(sel)sel.innerHTML='<option value="all">All topics</option>'+topics.map(t=>`<option value="${t}" ${cur===t?'selected':''}>${t}</option>`).join('');
+  const filter=sel?sel.value:'all';
+  const filtered=filter==='all'?state.cards:state.cards.filter(c=>c.topic===filter);
+  const el=document.getElementById('study-cards');
+  if(!el)return;
+  if(!filtered.length){el.innerHTML='<div class="empty-state">No study cards yet. Add some in the Admin panel.</div>';return;}
+  el.innerHTML=filtered.map((c,i)=>`
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(${i})">
+        <div><div class="card-tag">${c.topic}</div><div class="card-title" style="margin-top:6px;">${c.title}</div></div>
+        <i class="ti ti-chevron-down card-chevron" id="chev-${i}"></i>
+      </div>
+      <div class="card-body" id="body-${i}">
+        <p>${c.content}</p>
+        ${c.points&&c.points.length?`<ul class="key-points">${c.points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function toggleCard(i){
+  document.getElementById('body-'+i)?.classList.toggle('open');
+  document.getElementById('chev-'+i)?.classList.toggle('open');
+}
+
+function renderQuizView(){
+  const el=document.getElementById('quiz-area');
+  const active=state.quizzes.filter(q=>q.active);
+  if(!active.length){
+    el.innerHTML=`<div class="no-quiz"><i class="ti ti-clipboard-off"></i><p>No active quiz right now.</p><p style="font-size:13px;">Check back when your manager publishes the weekly quiz.</p></div>`;
+    return;
+  }
+  if(!state.currentQuiz){
+    const q=active[active.length-1];
+    el.innerHTML=`
+      <div class="quiz-start">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:8px;">Weekly quiz</div>
+        <h2>${q.name}</h2>
+        <p style="color:var(--muted);margin-bottom:6px;">${q.description||''}</p>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:28px;">${q.questions.length} questions · Enter your name to begin</p>
+        <div class="name-input-wrap"><input type="text" id="agent-name-in" placeholder="Your full name" style="text-align:center;"></div>
+        <button class="btn btn-primary" onclick="startQuiz(${q.id})" style="padding:12px 32px;font-size:15px;">Start quiz →</button>
+      </div>`;
+    return;
+  }
+  renderQuestion();
+}
+
+function startQuiz(qid){
+  const name=document.getElementById('agent-name-in').value.trim();
+  if(!name){alert('Please enter your name first.');return;}
+  state.agentName=name;
+  state.currentQuiz=state.quizzes.find(q=>q.id===qid);
+  state.currentQIdx=0;state.currentAnswers=[];
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=state.currentQuiz;const idx=state.currentQIdx;
+  if(idx>=q.questions.length){showResults();return;}
+  const question=q.questions[idx];
+  const pct=Math.round((idx/q.questions.length)*100);
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="q-counter">Question ${idx+1} of ${q.questions.length}</div>
+    <div style="font-size:17px;font-weight:500;margin-bottom:20px;line-height:1.5;">${question.q}</div>
+    <div class="q-options" id="opts-area">
+      ${question.opts.map((o,oi)=>`<button class="q-opt" id="opt-${oi}" onclick="selectAnswer(${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+    </div>
+    <div id="feedback-area" style="margin-top:16px;min-height:40px;"></div>`;
+}
+
+function selectAnswer(oi){
+  const q=state.currentQuiz.questions[state.currentQIdx];
+  const correct=q.correct;
+  document.querySelectorAll('.q-opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    if(i===oi&&oi!==correct)b.classList.add('wrong');
+  });
+  state.currentAnswers.push({q:q.q,chosen:oi,correct});
+  const fb=document.getElementById('feedback-area');
+  fb.innerHTML=oi===correct
+    ?`<span style="color:var(--accent2);font-size:13px;"><i class="ti ti-check"></i> Correct!</span>`
+    :`<span style="color:var(--accent3);font-size:13px;"><i class="ti ti-x"></i> Incorrect. Answer: <strong>${q.opts[correct]}</strong></span>`;
+  setTimeout(()=>{state.currentQIdx++;renderQuestion();},1400);
+}
+
+function showResults(){
+  const correct=state.currentAnswers.filter(a=>a.chosen===a.correct).length;
+  const total=state.currentAnswers.length;
+  const pct=Math.round((correct/total)*100);
+  state.results.push({id:Date.now(),agent:state.agentName,quizId:state.currentQuiz.id,quizName:state.currentQuiz.name,score:correct,total,pct,date:new Date().toLocaleDateString(),answers:state.currentAnswers});
+  save();
+  const color=pct>=75?'var(--accent2)':pct>=60?'var(--amber)':'var(--accent3)';
+  const grade=pct>=90?'Excellent!':pct>=75?'Great job!':pct>=60?'Good effort!':'Keep studying!';
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="result-screen">
+      <div style="font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Quiz complete</div>
+      <div class="result-score" style="color:${color}">${pct}%</div>
+      <div style="font-size:18px;font-weight:500;margin-top:4px;">${grade}</div>
+      <div style="color:var(--muted);margin-bottom:16px;">${state.agentName} · ${correct}/${total} correct</div>
+      <div style="margin:20px 0;text-align:left;">
+        ${state.currentAnswers.map((a,i)=>`
+          <div class="rb-row">
+            <span style="font-size:12px;color:var(--muted);">Q${i+1}</span>
+            <span style="flex:1;margin:0 12px;font-size:13px;">${a.q}</span>
+            ${a.chosen===a.correct?'<span style="color:var(--accent2)"><i class="ti ti-check"></i></span>':'<span style="color:var(--accent3)"><i class="ti ti-x"></i></span>'}
+          </div>`).join('')}
+      </div>
+      <button class="btn btn-ghost" onclick="resetQuiz()" style="margin-top:8px;">← Back</button>
+    </div>`;
+  state.currentQuiz=null;
+}
+
+function resetQuiz(){state.currentQuiz=null;renderQuizView();}
+
+function renderLeaderboard(){
+  const weeks=[...new Set(state.results.map(r=>r.quizName))];
+  const sel=document.getElementById('lb-filter');
+  const curWeek=sel?.value||'all';
+  if(sel)sel.innerHTML='<option value="all">All weeks</option>'+weeks.map(w=>`<option value="${w}" ${curWeek===w?'selected':''}>${w}</option>`).join('');
+  const filter=sel?.value||'all';
+  const sortBy=document.getElementById('lb-sort')?.value||'pct';
+  const filtered=filter==='all'?state.results:state.results.filter(r=>r.quizName===filter);
+  const byAgent={};
+  filtered.forEach(r=>{if(!byAgent[r.agent])byAgent[r.agent]=[];byAgent[r.agent].push(r);});
+  const agentBest=Object.entries(byAgent).map(([name,results])=>{
+    const best=results.reduce((a,b)=>b.pct>a.pct?b:a);
+    return{name,best,attempts:results.length};
+  });
+  agentBest.sort((a,b)=>sortBy==='score'?b.best.score-a.best.score:sortBy==='name'?a.name.localeCompare(b.name):b.best.pct-a.best.pct);
+  const avg=agentBest.length?Math.round(agentBest.reduce((s,a)=>s+a.best.pct,0)/agentBest.length):0;
+  const top=agentBest[0]?.best.pct||0;
+  document.getElementById('lb-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${agentBest.length}</div><div class="stat-lbl">Agents</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--accent2)">${avg}%</div><div class="stat-lbl">Avg score</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--amber)">${top}%</div><div class="stat-lbl">Top score</div></div>`;
+  const lbEl=document.getElementById('leaderboard-list');
+  if(!agentBest.length){lbEl.innerHTML='<div class="empty-state">No quiz results yet.</div>';return;}
+  lbEl.innerHTML=agentBest.map((a,i)=>{
+    const initials=a.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1;
+    return `
+      <div class="leaderboard-row">
+        <div class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${medal}</div>
+        <div class="agent-avatar">${initials}</div>
+        <div style="flex:1;">
+          <div class="lb-name">${a.name}</div>
+          <div class="lb-week">${a.best.quizName} · ${a.attempts} attempt${a.attempts>1?'s':''}</div>
+          <div class="lb-bar"><div class="lb-bar-fill" style="width:${a.best.pct}%"></div></div>
+        </div>
+        <div style="text-align:right;">
+          <div class="lb-score">${a.best.pct}%</div>
+          <div class="lb-pct">${a.best.score}/${a.best.total}</div>
+        </div>
+      </div>`;
+  }).join('');
+  document.getElementById('agent-history').innerHTML=agentBest.map(a=>{
+    const allR=state.results.filter(r=>r.agent===a.name);
+    return `
+      <div class="agent-card">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="agent-avatar">${a.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()}</div>
+          <div><div style="font-weight:500;">${a.name}</div><div style="font-size:12px;color:var(--muted);">${allR.length} total attempt${allR.length>1?'s':''}</div></div>
+        </div>
+        ${allR.map(r=>`
+          <div class="attempt-row">
+            <span>${r.quizName}</span><span>${r.date}</span>
+            <span style="color:${r.pct>=75?'var(--accent2)':r.pct>=60?'var(--amber)':'var(--accent3)'};">${r.pct}% (${r.score}/${r.total})</span>
+          </div>`).join('')}
+      </div>`;
+  }).join('');
+}
+
+function exportCSV(){
+  if(!state.results.length){alert('No results to export yet.');return;}
+  const rows=[['Agent','Quiz','Score','Total','Percentage','Date']];
+  state.results.forEach(r=>rows.push([r.agent,r.quizName,r.score,r.total,r.pct+'%',r.date]));
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='cs_hub_leaderboard.csv';a.click();
+  URL.revokeObjectURL(url);
+}
+
+function adminTab(t){
+  ['content','quizzes','settings'].forEach(tab=>{
+    document.getElementById('admin-'+tab).style.display=tab===t?'block':'none';
+    document.getElementById('pill-'+tab)?.classList.toggle('active',tab===t);
+  });
+  if(t==='quizzes')renderQuizList();
+  if(t==='settings')renderPinSettings();
+}
+
+function openAddCard(){
+  state.editingCardId=null;
+  document.getElementById('modal-card-title').textContent='Add study card';
+  ['card-topic','card-title-in','card-content','card-points'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('modal-add-card').style.display='flex';
+}
+
+function editCard(id){
+  const c=state.cards.find(c=>c.id===id);state.editingCardId=id;
+  document.getElementById('modal-card-title').textContent='Edit study card';
+  document.getElementById('card-topic').value=c.topic;
+  document.getElementById('card-title-in').value=c.title;
+  document.getElementById('card-content').value=c.content;
+  document.getElementById('card-points').value=(c.points||[]).join('\n');
+  document.getElementById('modal-add-card').style.display='flex';
+}
+
+function saveCard(){
+  const topic=document.getElementById('card-topic').value.trim();
+  const title=document.getElementById('card-title-in').value.trim();
+  const content=document.getElementById('card-content').value.trim();
+  const points=document.getElementById('card-points').value.trim().split('\n').filter(Boolean);
+  if(!topic||!title||!content){alert('Please fill in topic, title, and content.');return;}
+  if(state.editingCardId){
+    const c=state.cards.find(c=>c.id===state.editingCardId);
+    Object.assign(c,{topic,title,content,points,tags:[topic]});
+  } else {
+    state.cards.push({id:nextCardId++,topic,title,content,points,tags:[topic]});
+  }
+  save();closeModal('modal-add-card');renderAdminCards();
+}
+
+function deleteCard(id){
+  if(!confirm('Delete this card?'))return;
+  state.cards=state.cards.filter(c=>c.id!==id);save();renderAdminCards();
+}
+
+function renderAdminCards(){
+  const el=document.getElementById('admin-cards-list');if(!el)return;
+  if(!state.cards.length){el.innerHTML='<div class="empty-state">No study cards yet.</div>';return;}
+  el.innerHTML=state.cards.map(c=>`
+    <div class="card" style="padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="card-tag">${c.topic}</span><div class="card-title" style="margin-top:6px;">${c.title}</div></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-ghost" onclick="editCard(${c.id})" style="padding:6px 12px;font-size:12px;"><i class="ti ti-edit"></i></button>
+          <button class="btn btn-ghost" onclick="deleteCard(${c.id})" style="padding:6px 12px;font-size:12px;color:var(--accent3);"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openCreateQuiz(quizId){
+  state.editingQuizId=quizId;
+  builderQuestions=[];
+  document.getElementById('quiz-modal-title').textContent=quizId?'Edit quiz':'Create quiz';
+  if(quizId){
+    const q=state.quizzes.find(q=>q.id===quizId);
+    document.getElementById('quiz-name-in').value=q.name;
+    document.getElementById('quiz-desc-in').value=q.description||'';
+    document.getElementById('q-builder').innerHTML='';
+    q.questions.forEach(qq=>addQuestionToBuilder(qq));
+  } else {
+    document.getElementById('quiz-name-in').value='';
+    document.getElementById('quiz-desc-in').value='';
+    document.getElementById('q-builder').innerHTML='';
+    addQuestionToBuilder();
+  }
+  document.getElementById('modal-create-quiz').style.display='flex';
+}
+
+function addQuestionToBuilder(existing){
+  const qid=builderQuestions.length;
+  builderQuestions.push(existing?{...existing,opts:[...existing.opts]}:{q:'',opts:['','','',''],correct:0});
+  document.getElementById('q-builder').insertAdjacentHTML('beforeend',`
+    <div class="q-item" id="qb-${qid}">
+      <div class="q-item-header">
+        <div class="q-num">Question ${qid+1}</div>
+        <button class="btn btn-ghost" onclick="removeQuestion(${qid})" style="padding:4px 8px;font-size:12px;"><i class="ti ti-trash"></i></button>
+      </div>
+      <input type="text" id="qq-${qid}" placeholder="Question text" style="margin-top:8px;" value="${existing?existing.q.replace(/"/g,'&quot;'):''}" oninput="builderQuestions[${qid}].q=this.value">
+      <div style="font-size:12px;color:var(--muted);margin-top:10px;margin-bottom:6px;">Options — select correct answer:</div>
+      <div class="opt-inputs">
+        ${['A','B','C','D'].map((l,oi)=>`
+          <div class="opt-row">
+            <input type="radio" name="correct-${qid}" value="${oi}" ${(existing?existing.correct:0)===oi?'checked':''} onchange="builderQuestions[${qid}].correct=${oi}" style="width:auto;accent-color:var(--accent2);">
+            <span class="opt-letter">${l}</span>
+            <input type="text" id="qo-${qid}-${oi}" placeholder="Option ${l}" value="${existing?existing.opts[oi].replace(/"/g,'&quot;'):''}" oninput="builderQuestions[${qid}].opts[${oi}]=this.value">
+          </div>`).join('')}
+      </div>
+    </div>`);
+}
+
+function removeQuestion(qid){document.getElementById('qb-'+qid)?.remove();builderQuestions[qid]=null;}
+
+function saveQuiz(){
+  const name=document.getElementById('quiz-name-in').value.trim();
+  if(!name){alert('Please enter a quiz name.');return;}
+  const questions=builderQuestions.filter(q=>q&&q.q.trim());
+  if(!questions.length){alert('Please add at least one question.');return;}
+  questions.forEach((q,_)=>{
+    const origIdx=builderQuestions.indexOf(q);
+    const inp=document.getElementById('qq-'+origIdx);if(inp)q.q=inp.value;
+    q.opts.forEach((_,oi)=>{const o=document.getElementById('qo-'+origIdx+'-'+oi);if(o)q.opts[oi]=o.value;});
+  });
+  const invalid=questions.find(q=>q.opts.some(o=>!o.trim()));
+  if(invalid){alert('Please fill in all 4 options for every question.');return;}
+  if(state.editingQuizId){
+    const quiz=state.quizzes.find(q=>q.id===state.editingQuizId);
+    quiz.name=name;quiz.description=document.getElementById('quiz-desc-in').value.trim();quiz.questions=questions;
+  } else {
+    state.quizzes.push({id:nextQuizId++,name,description:document.getElementById('quiz-desc-in').value.trim(),questions,active:true,created:new Date().toLocaleDateString()});
+  }
+  save();closeModal('modal-create-quiz');renderQuizList();
+}
+
+function duplicateQuiz(id){
+  const q=state.quizzes.find(q=>q.id===id);
+  state.quizzes.push({...q,id:nextQuizId++,name:q.name+' (copy)',active:false,created:new Date().toLocaleDateString(),questions:q.questions.map(qq=>({...qq,opts:[...qq.opts]}))});
+  save();renderQuizList();
+}
+
+function toggleQuiz(id){const q=state.quizzes.find(q=>q.id===id);if(q){q.active=!q.active;save();renderQuizList();}}
+
+function deleteQuiz(id){
+  if(!confirm('Delete this quiz?'))return;
+  state.quizzes=state.quizzes.filter(q=>q.id!==id);save();renderQuizList();
+}
+
+function renderQuizList(){
+  const el=document.getElementById('quiz-list');if(!el)return;
+  if(!state.quizzes.length){el.innerHTML='<div class="empty-state">No quizzes yet.</div>';return;}
+  el.innerHTML=state.quizzes.map(q=>{
+    const attempts=state.results.filter(r=>r.quizId===q.id).length;
+    return `
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="card-title">${q.name}</div>
+              <span style="font-size:11px;padding:3px 10px;border-radius:20px;background:${q.active?'rgba(0,212,170,0.12)':'rgba(139,144,184,0.12)'};color:${q.active?'var(--accent2)':'var(--muted)'};">${q.active?'Active':'Inactive'}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${q.questions.length} questions · ${attempts} attempt${attempts!==1?'s':''} · ${q.created}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="openCreateQuiz(${q.id})" style="padding:6px 12px;font-size:12px;"><i class="ti ti-edit"></i> Edit</button>
+            <button class="btn btn-amber" onclick="duplicateQuiz(${q.id})" style="padding:6px 12px;font-size:12px;"><i class="ti ti-copy"></i> Duplicate</button>
+            <button class="btn btn-ghost" onclick="toggleQuiz(${q.id})" style="padding:6px 12px;font-size:12px;">${q.active?'Deactivate':'Activate'}</button>
+            <button class="btn btn-ghost" onclick="deleteQuiz(${q.id})" style="padding:6px 12px;font-size:12px;color:var(--accent3);"><i class="ti ti-trash"></i></button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openAIGen(){
+  document.getElementById('ai-quiz-name').value='';
+  document.getElementById('ai-q-count').value='10';
+  document.getElementById('ai-status').style.display='none';
+  document.getElementById('ai-gen-btn').disabled=false;
+  document.getElementById('ai-gen-btn').innerHTML='<i class="ti ti-sparkles"></i> Generate';
+  const topics=[...new Set(state.cards.map(c=>c.topic))];
+  document.getElementById('ai-topic-tags').innerHTML=topics.map(t=>`<div class="tag-opt" onclick="this.classList.toggle('selected')" data-topic="${t}">${t}</div>`).join('');
+  document.getElementById('modal-ai-gen').style.display='flex';
+}
+
+async function runAIGen(){
+  const name=document.getElementById('ai-quiz-name').value.trim();
+  if(!name){alert('Please enter a quiz name.');return;}
+  if(!state.cards.length){alert('Please add some study cards first.');return;}
+  const count=parseInt(document.getElementById('ai-q-count').value);
+  const selTopics=[...document.querySelectorAll('.tag-opt.selected')].map(el=>el.dataset.topic);
+  const cards=selTopics.length?state.cards.filter(c=>selTopics.includes(c.topic)):state.cards;
+  const content=cards.map(c=>`Topic: ${c.topic}\nTitle: ${c.title}\nContent: ${c.content}\nKey points: ${(c.points||[]).join('; ')}`).join('\n\n---\n\n');
+  const statusEl=document.getElementById('ai-status');
+  statusEl.style.display='block';statusEl.className='notice';statusEl.textContent='Generating questions with AI...';
+  document.getElementById('ai-gen-btn').disabled=true;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1000,
+        messages:[{role:'user',content:`You are a quiz generator for a customer service training app. Based on the study content below, generate exactly ${count} multiple-choice quiz questions. Return ONLY valid JSON — no explanation, no markdown, no backticks. Format:\n[{"q":"Question text?","opts":["Option A","Option B","Option C","Option D"],"correct":0}]\n\nThe "correct" field is the 0-based index of the correct answer.\n\nStudy content:\n${content}`}]
+      })
+    });
+    const data=await resp.json();
+    const raw=data.content?.find(b=>b.type==='text')?.text||'[]';
+    const questions=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    if(!Array.isArray(questions)||!questions.length)throw new Error('Invalid');
+    state.quizzes.push({id:nextQuizId++,name,description:'AI-generated quiz',questions,active:true,created:new Date().toLocaleDateString()});
+    save();
+    statusEl.className='notice success';statusEl.textContent=`✓ Created "${name}" with ${questions.length} questions!`;
+    setTimeout(()=>{closeModal('modal-ai-gen');adminTab('quizzes');},1200);
+  }catch(e){
+    statusEl.textContent='Error generating questions. Check your study content and try again.';
+    document.getElementById('ai-gen-btn').disabled=false;
+  }
+}
+
+function closeModal(id){document.getElementById(id).style.display='none';}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);});
+});
+
+renderStudyCards();
+</script>
+</body>
+</html>
